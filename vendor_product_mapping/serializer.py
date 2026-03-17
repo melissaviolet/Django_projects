@@ -29,8 +29,8 @@ class VendorProductMappingSerializer(serializers.ModelSerializer):
             if VendorProductMapping.objects.filter(
                 vendor=vendor,
                 primary_mapping = True
-            ).exist():
-                raise serializers.ValidateError(
+            ).exists():
+                raise serializers.ValidationError(
                     "Vendor already has a primary product"
                 )
         
