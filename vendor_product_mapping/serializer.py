@@ -10,12 +10,28 @@ class VendorProductMappingSerializer(serializers.ModelSerializer):
     def validate(self, data):
         vendor = data.get('vendor')
         product = data.get('product')
+        primary = data.get('primary_mapping')
 
-        if VendorProductMapping.objects.filter(
+        #Duplicate checking
+        queryset = VendorProductMapping.objects.filter(
             vendor=vendor,
             product=product
-        ).exists():
-            raise serializers.ValidationError(
-                "This vendor-product mapping already exists"
-            )
+        )
+        # Exclude current instance during update
+        if self.instance:
+            queryset = queryset.exclude(id=self.instance.id)
+
+        if queryset.exists():
+            raise serializers.ValidationError("Duplicate mapping not allowed")
+        
+        #Primary mapping check
+        if primary:
+            if VendorProductMapping.objects.filter(
+                vendor=vendor,
+                primary_mapping = True
+            ).exist():
+                raise serializers.ValidateError(
+                    "Vendor already has a primary product"
+                )
+        
         return data
