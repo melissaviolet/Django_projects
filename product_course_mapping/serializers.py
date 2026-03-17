@@ -1,21 +1,21 @@
 from rest_framework import serializers
-from .models import VendorProductMapping
+from .models import ProductCourseMapping
 
-class VendorProductMappingSerializer(serializers.ModelSerializer):
+class ProductCourseMappingSerializer(serializers.ModelSerializer):
 
     class Meta:
-        model = VendorProductMapping
+        model = ProductCourseMapping
         fields = '__all__'
 
     def validate(self, data):
-        vendor = data.get('vendor')
         product = data.get('product')
+        course = data.get('course')
         primary = data.get('primary_mapping')
 
         #Duplicate checking
-        queryset = VendorProductMapping.objects.filter(
-            vendor=vendor,
-            product=product
+        queryset = ProductCourseMapping.objects.filter(
+            product=product,
+            course=course
         )
         # Exclude current instance during update
         if self.instance:
@@ -26,12 +26,12 @@ class VendorProductMappingSerializer(serializers.ModelSerializer):
         
         #Primary mapping check
         if primary:
-            if VendorProductMapping.objects.filter(
-                vendor=vendor,
+            if ProductCourseMapping.objects.filter(
+                product=product,
                 primary_mapping = True
             ).exists():
                 raise serializers.ValidationError(
-                    "Vendor already has a primary product"
+                    "Product already has a primary product"
                 )
         
         return data
