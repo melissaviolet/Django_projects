@@ -7,10 +7,10 @@ from .serializers import VendorSerializer
 
 class VendorListCreateAPIView(APIView):
 
-    def get(self, request):
+    def get(self, response):
         vendors = Vendor.objects.all()
         serializer = VendorSerializer(vendors, many=True)
-        return self.response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.data, status=status.HTTP_200_OK)
     
     def post(self, request):
         serializer = VendorSerializer(data=request.data)

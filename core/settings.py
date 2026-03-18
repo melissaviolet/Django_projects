@@ -37,6 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'vendor',
+    'product',
+    'course',
+    'certification',
+    'vendor_product_mapping',
+    'product_course_mapping',
+    'course_certification_mapping',
+    'rest_framework',
+
 ]
 
 MIDDLEWARE = [
